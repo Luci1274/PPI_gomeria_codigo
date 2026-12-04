@@ -166,7 +166,15 @@ class Producto:
         """
 
     @staticmethod
-    def leer_productos(pagina=1, por_pagina=10, buscar=None, tipo=None, marca=None, estado=None):
+    def leer_productos(
+        pagina=1,
+        por_pagina=10,
+        buscar=None,
+        tipo=None,
+        marca=None,
+        estado=None,
+        stock="todos",
+    ):
         conexion = Config.conectar_db()
         condiciones = []
         parametros = []
@@ -183,6 +191,12 @@ class Producto:
         if estado is not None and estado != "":
             condiciones.append("inventario.activo = %s")
             parametros.append(estado)
+        if stock == "bajo":
+            condiciones.append(
+                "inventario.tipo_item = %s "
+                "AND inventario.cantidad_actual < inventario.cantidad_minima"
+            )
+            parametros.append("producto")
 
         where_sql = GenericosDB.construir_where(condiciones)
         consulta_inventario = Producto._consulta_inventario()
@@ -353,6 +367,30 @@ class Producto:
         except pymysql.MySQLError as error:
             conexion.rollback()
             print(f"Error al desactivar {tipo_item} #{id}: {error}")
+            return False
+        finally:
+            conexion.close()
+
+    @staticmethod
+    def activar_producto(id, tipo_item="producto"):
+        tabla, columna_id = (
+            ("servicio", "idservicio")
+            if tipo_item == "servicio"
+            else ("producto", "idproducto")
+        )
+        conexion = Config.conectar_db()
+        try:
+            with conexion.cursor() as cursor:
+                cursor.execute(
+                    f"UPDATE {tabla} SET activo = 1 WHERE {columna_id} = %s AND activo = 0",
+                    (id,),
+                )
+                actualizado = cursor.rowcount > 0
+            conexion.commit()
+            return actualizado
+        except pymysql.MySQLError as error:
+            conexion.rollback()
+            print(f"Error al reactivar {tipo_item} #{id}: {error}")
             return False
         finally:
             conexion.close()

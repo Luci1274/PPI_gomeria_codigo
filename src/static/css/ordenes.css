@@ -213,8 +213,9 @@ button.tarjeta-producto {
     position: sticky;
     top: 24px;
     display: flex;
+    height: min(640px, calc(100vh - 48px));
     max-height: calc(100vh - 48px);
-    min-height: min(640px, calc(100vh - 48px));
+    min-height: 0;
     flex-direction: column;
     padding: 20px;
 }
@@ -277,8 +278,8 @@ button.tarjeta-producto {
 
 .lista-items-pedido {
     display: flex;
-    min-height: 120px;
-    flex: 1 1 auto;
+    min-height: 0;
+    flex: 1 1 0;
     flex-direction: column;
     gap: 10px;
     overflow-y: auto;
@@ -706,7 +707,7 @@ button.tarjeta-producto {
         z-index: 1001;
         top: 72px;
         right: 10px;
-        width: min(360px, calc(100vw - 48px));
+        width: min(360px, calc(100vw - 20px));
         max-height: calc(100dvh - 84px);
         min-height: 0;
         height: min(640px, calc(100dvh - 84px));
@@ -767,6 +768,45 @@ button.tarjeta-producto {
     }
 }
 
+@media (max-width: 820px) and (max-height: 700px) {
+    .cabecera-resumen {
+        padding-bottom: 10px;
+    }
+
+    .formulario-resumen {
+        gap: 8px;
+        padding-top: 8px;
+    }
+
+    .campo-pos {
+        gap: 4px;
+    }
+
+    .campo-pos select,
+    .campo-pos input {
+        min-height: 38px;
+        padding: 7px 9px;
+    }
+
+    .divisor {
+        margin: 8px 0;
+    }
+
+    .footer-resumen {
+        margin-top: 8px;
+        padding-top: 8px;
+    }
+
+    .monto-total-pos {
+        margin-bottom: 8px;
+    }
+
+    .resumen-importes {
+        gap: 5px;
+        margin-bottom: 8px;
+    }
+}
+
 @media (max-width: 540px) {
     .contenido-principal.orden-pos {
         gap: 14px;
@@ -815,7 +855,7 @@ button.tarjeta-producto {
     }
 
     .panel-resumen-pos {
-        min-height: 380px;
+        min-height: 0;
     }
 
     .btn-acciones-pos {

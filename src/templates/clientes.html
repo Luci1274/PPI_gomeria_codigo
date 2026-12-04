@@ -28,6 +28,9 @@
         <input type="text" id="input-busqueda" placeholder="Buscar por Nombre o DNI...">
     </div>
     <div class="acciones-filtros">
+        <select class="filtro-seleccion" id="select-ciudad-filtro">
+            <option value="todos" selected>Ciudad: Todas</option>
+        </select>
         <select class="filtro-seleccion" id="filtro-estado">
             <option value="todos">Todos los estados</option>
             <option value="activo">Activo</option>
@@ -39,12 +42,12 @@
 
 {% block cabecera_tabla %}
 <tr>
-    <th>Nombre/Razón Social</th>
-    <th>CUIT/DNI</th>
+    <th class="texto-izquierda">Nombre/Razón Social</th>
+    <th class="texto-derecha">CUIT/DNI</th>
     <th>Contacto</th>
     <th>Ciudad</th>
     <th>Dirección</th>
-    <th>Deuda</th>
+    <th class="texto-derecha">Deuda</th>
     <th>Estado</th>
     <th>Acciones</th>
 </tr>

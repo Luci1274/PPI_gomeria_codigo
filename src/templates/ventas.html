@@ -24,7 +24,7 @@
     </div>
     <div class="tarjeta-metrica">
         <div class="datos-metrica">
-            <h3>Total Productos Vendidos</h3>
+            <h3>Unidades vendidas</h3>
             <p class="valor-metrica" id="metrica-total-productos">0</p>
         </div>
     </div>
@@ -37,6 +37,13 @@
         <input type="text" id="input-busqueda" placeholder="Buscar por Cliente...">
     </div>
     <div class="accion-filtro">
+        <select class="filtro-seleccion" id="select-filtro-estado">
+            <option value="1">Activas</option>
+            <option value="0">Anuladas</option>
+            <option value="todos" selected>Todas</option>
+        </select>
+    </div>
+    <div class="accion-filtro">
         <select class="filtro-seleccion" id="select-filtro-fecha">
             <option value="hoy">Hoy</option>
             <option value="semana">Últimos 7 días</option>
@@ -45,16 +52,28 @@
             <option value="todos">Todas las fechas</option>
         </select>
     </div>
+    <div class="accion-filtro accion-rango-fecha">
+        <label for="input-fecha-inicio">
+            Desde
+            <input type="date" id="input-fecha-inicio" aria-label="Fecha inicial del rango">
+        </label>
+        <label for="input-fecha-fin">
+            Hasta
+            <input type="date" id="input-fecha-fin" aria-label="Fecha final del rango">
+        </label>
+        <small>Completa ambas fechas para aplicar un rango personalizado.</small>
+    </div>
 </section>
 {% endblock %}
 
 {% block cabecera_tabla %}
 <tr>
-    <th>N° Venta</th>
-    <th>Fecha</th>
-    <th>Cliente</th>
-    <th>Total Productos</th>
-    <th>Precio</th>
+    <th class="texto-derecha">N° Venta</th>
+    <th class="texto-izquierda">Fecha</th>
+    <th class="texto-izquierda">Cliente</th>
+    <th class="texto-derecha">Unidades</th>
+    <th class="texto-derecha">Precio</th>
+    <th>Estado</th>
     <th>Acciones</th>
 </tr>
 {% endblock %}
@@ -95,9 +114,9 @@
             <table class="modal-table">
                 <thead>
                     <tr>
-                        <th>Producto</th>
-                        <th>Cantidad</th>
-                        <th>Precio Unitario</th>
+                        <th class="texto-izquierda">Artículo o servicio</th>
+                        <th class="texto-derecha">Cantidad</th>
+                        <th class="texto-derecha">Precio Unitario</th>
                     </tr>
                 </thead>
                 <tbody id="modal-tabla-body"></tbody>
