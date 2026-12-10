@@ -149,11 +149,19 @@ h3 {
 
 /*Tablas de datos*/
 .contenido-tabla {
+    max-height: min(65vh, 640px);
     background-color: var(--fondo-tarjeta);
     border-radius: 12px;
-    overflow: auto;
+    overflow-x: auto;
+    overflow-y: auto;
     border: 1px solid var(--color-borde);
     width: 100%;
+}
+
+.contenido-tabla .tabla-datos th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
 }
 
 .alerta-stock {
@@ -338,6 +346,10 @@ td {
     .panel-inferior {
         display: flex;
         flex-direction: column;
+    }
+
+    .contenido-tabla .tabla-datos {
+        min-width: 480px;
     }
 }
 
