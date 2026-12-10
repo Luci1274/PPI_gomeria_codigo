@@ -57,9 +57,42 @@ body {
 }
 
 .tarjeta-metrica {
-    background-color: #fff;
+    background-color: var(--fondo-tarjeta);
     border-radius: 12px;
     padding: 20px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.icono-metrica {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.icono-productos {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+}
+
+.icono-clientes {
+    background-color: #f3e8ff;
+    color: #7e22ce;
+}
+
+.icono-ventas {
+    background-color: #dcfce7;
+    color: #166534;
 }
 
 h3 {
@@ -123,6 +156,10 @@ h3 {
     width: 100%;
 }
 
+.alerta-stock {
+    border-left: 5px solid #dc2626;
+}
+
 .titulo-tablas {
     padding: 15px;
     border-bottom: 1px solid var(--color-borde);
@@ -162,6 +199,23 @@ td {
 
 .btn-accion:hover {
     background-color: #fca5a5;
+}
+
+.btn-reponer {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background-color: #1d4ed8;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.btn-reponer:hover {
+    background-color: #1d4fff;
 }
 
 /* Cartel de Error */
@@ -284,5 +338,11 @@ td {
     .panel-inferior {
         display: flex;
         flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .cuadricula-metricas {
+        grid-template-columns: 1fr;
     }
 }

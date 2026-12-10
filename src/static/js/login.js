@@ -63,8 +63,15 @@ document.addEventListener('DOMContentLoaded', () => {
         passInput.type = passInput.type === 'password' ? 'text' : 'password';
     });
 
-    function mostrarNotificacion(titulo, mensaje, tiempo = 2000) {
+    function mostrarNotificacion(titulo, mensaje, tiempo = 2000, tipo = 'info') {
         clearTimeout(timerNotificacion);
+        
+        cartelEmergente.classList.remove('cartel-error');
+
+        if (tipo === 'error') {
+            cartelEmergente.classList.add('cartel-error');
+        }
+
         cartelTitulo.textContent = titulo;
         cartelMensaje.textContent = mensaje;
         cartelEmergente.style.display = 'block';
@@ -103,7 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 mostrarNotificacion('Inicio exitoso', 'Ingresando...', 1500);
                 setTimeout(() => { window.location.href = datos.redireccion; }, 1000);
             } else {
-                mostrarNotificacion('Intente nuevamente', datos.mensaje, 2500);
+                mostrarNotificacion(' Error de inicio de sesión', datos.mensaje, 4000, 'error');
             }
         } catch (error) {
             mostrarNotificacion('Error', 'Error al conectar con el servidor', 2500);

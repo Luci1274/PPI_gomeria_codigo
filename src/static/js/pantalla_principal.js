@@ -102,7 +102,7 @@ function actualizarTablaStock(productos) {
         fila.innerHTML = `
             <td>${prod.nombre}</td>
             <td>${prod.cantidad_actual}</td>
-            ${puedeGestionarCompras ? '<td><a href="/compras/realizar" class="accion-rapida">Reponer</a></td>' : ""}
+            ${puedeGestionarCompras ? '<td><a href="/compras/realizar" class="btn-reponer">Reponer</a></td>' : ""}
         `;
         tbody.appendChild(fila);
     });
