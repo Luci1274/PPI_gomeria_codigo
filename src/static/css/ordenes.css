@@ -242,6 +242,7 @@ button.tarjeta-producto {
     max-height: calc(100vh - 48px);
     min-height: 0;
     flex-direction: column;
+    overflow-y: auto;
     padding: 20px;
     overflow-y: auto;
 }
@@ -304,8 +305,8 @@ button.tarjeta-producto {
 
 .lista-items-pedido {
     display: flex;
-    min-height: 140px;
-    flex: 1 1 auto;
+    min-height: 96px;
+    flex: 1 1 0;
     flex-direction: column;
     gap: 10px;
     overflow-y: auto;
