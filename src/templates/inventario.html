@@ -1,5 +1,9 @@
 {% extends "plantailla_gestion.html" %}
 
+{% block estilos_pagina %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/inventario.css') }}">
+{% endblock %}
+
 {% block titulo_documento %}Inventario - Sistema Gomería{% endblock %}
 {% block titulo_pagina %}Gestión de Inventario{% endblock %}
 {% block descripcion_pagina %}Control de stock y precios de productos{% endblock %}
@@ -13,11 +17,14 @@
 {% endblock %}
 
 {% block metricas %}
-<section class="cuadricula-metricas">
+<section class="cuadricula-metricas metricas-inventario">
     <div class="tarjeta-metrica">
         <div class="datos-metrica">
             <h3>Artículos encontrados</h3>
             <p class="valor-metrica" id="valor_metrica">0</p>
+        </div>
+        <div class="icono-metrica icono-productos">
+            <i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i>
         </div>
     </div>
 </section>
@@ -26,7 +33,10 @@
 {% block filtros %}
 <section class="barra-filtros">
     <div class="contenedor-busqueda">
-        <input type="text" id="input-busqueda" placeholder="Buscar por nombre de producto o servicio">
+        <div class="campo-busqueda">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input type="text" id="input-busqueda" placeholder="Buscar por nombre de producto o servicio">
+        </div>
     </div>
     <div class="acciones-filtros">
         <select class="filtro-seleccion" id="filtro-tipo">
