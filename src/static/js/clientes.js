@@ -199,7 +199,7 @@ document.addEventListener('DOMContentLoaded', () => {
             tr.innerHTML = `
                 <td class="texto-izquierda"><strong>${nombreCompleto}</strong></td>
                 <td class="texto-derecha">${cli.cuit || cli.dni || '-'}</td>
-                <td class="texto-derecha"> <a href="https://wa.me/${cli.numero_tel || '-'}" target="_blank">${cli.numero_tel || '-'}</a> - <a href="mailto:${cli.mail || '-'}" target="_blank">${cli.mail || '-'}</a></td>
+                <td class="celda-contacto"></td>
                 <td>${cli.ciudad || '-'}</td>
                 <td>${cli.direccion || '-'}</td>
                 <td class="texto-derecha">${cli.deuda || '-'}</td>
@@ -213,7 +213,36 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                 </td>
             `;
+            const celdaContacto = tr.querySelector('.celda-contacto');
+            const contacto = document.createElement('div');
+            contacto.className = 'contacto-cliente';
 
+            const telefono = String(cli.numero_tel ?? '').trim();
+            const correo = String(cli.mail ?? '').trim();
+            if (telefono && telefono !== '0' && telefono != '-') {
+                const enlaceTelefono = document.createElement('a');
+                enlaceTelefono.href = `https://wa.me/${telefono.replace(/\D/g, '')}`;
+                enlaceTelefono.target = '_blank';
+                enlaceTelefono.rel = 'noopener noreferrer';
+                enlaceTelefono.textContent = telefono;
+
+                contacto.appendChild(enlaceTelefono);
+            }
+
+            if (correo && correo !== '0' && correo !== '-') {
+                const enlaceCorreo = document.createElement('a');
+
+                enlaceCorreo.href = `mailto:${correo}`;
+                enlaceCorreo.textContent = correo;
+
+                contacto.appendChild(enlaceCorreo);
+            }
+
+            if (!contacto.children.length) {
+                contacto.textContent = 'Sin contacto';
+                contacto.classList.add('contacto-vacio');
+            }
+            celdaContacto.appendChild(contacto);
             tablaBody.appendChild(tr);
         });
     }

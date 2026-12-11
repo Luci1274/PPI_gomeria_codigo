@@ -1,0 +1,77 @@
+.metricas-clientes {
+    grid-template-columns: minmax(0, 340px);
+}
+
+.metricas-clientes .tarjeta-metrica {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.datos-metrica {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.icono-metrica {
+    width: 60px;
+    height: 60px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 26px;
+    flex-shrink: 0;
+}
+
+.icono-clientes {
+    background-color: #f3e8ff;
+    color: #7e22ce;
+}
+
+.campo-busqueda {
+    position: relative;
+    width: 100%;
+}
+
+.campo-busqueda i {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+    color: #f3e8ff;
+    pointer-events: none;
+}
+
+.contenedor-busqueda .campo-busqueda input {
+    width: 100%;
+    padding-left: 42px;
+}
+
+.contacto-cliente {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    text-align: left;
+    font-size: 13px;
+}
+
+.contacto-cliente a {
+    color: #475569;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.contacto-cliente a:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+.contacto-vacio {
+    color: var(#f3e8ff);
+    font-size: 12px;
+}

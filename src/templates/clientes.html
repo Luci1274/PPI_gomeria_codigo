@@ -1,5 +1,9 @@
 {% extends "plantailla_gestion.html" %}
 
+{% block estilos_pagina %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/clientes.css') }}">
+{% endblock %}
+
 {% block titulo_documento %}Clientes - Sistema Gomería{% endblock %}
 {% block titulo_pagina %}Gestión de Clientes{% endblock %}
 {% block descripcion_pagina %}Administra y consulta los clientes.{% endblock %}
@@ -12,11 +16,14 @@
 {% endblock %}
 
 {% block metricas %}
-<section class="cuadricula-metricas">
+<section class="cuadricula-metricas metricas-clientes">
     <div class="tarjeta-metrica">
         <div class="datos-metrica">
             <h3>Total Clientes</h3>
-            <p class="valor-metrica">20</p>
+            <p class="valor-metrica">0</p>
+        </div>
+        <div class="icono-metrica icono-clientes">
+            <i class="fa-solid fa-users" aria-hidden="true"></i>
         </div>
     </div>
 </section>
@@ -25,7 +32,10 @@
 {% block filtros %}
 <section class="barra-filtros">
     <div class="contenedor-busqueda">
-        <input type="text" id="input-busqueda" placeholder="Buscar por Nombre o DNI...">
+        <div class="campo-busqueda">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input type="text" id="input-busqueda" placeholder="Buscar por Nombre o DNI...">
+        </div>
     </div>
     <div class="acciones-filtros">
         <select class="filtro-seleccion" id="select-ciudad-filtro">
