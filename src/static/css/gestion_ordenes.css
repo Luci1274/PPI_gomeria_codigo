@@ -7,10 +7,40 @@
     gap: 30px;
 }
 
-.barra-filtrado {
+.cuadricula-metricas .tarjeta-metrica {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
+}
+
+.icono-metrica {
+    width: 60px;
+    height: 60px;
+    border-radius: 10px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 26px;
+    flex-shrink: 0;
+}
+
+.icono-ventas {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.icono-productos {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+}
+
+.barra-filtrado {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
     flex-wrap: wrap;
     gap: 16px;
     margin-bottom: 24px;
@@ -277,6 +307,79 @@
     justify-content: center;
     gap: 10px;
     margin-top: 15px;
+}
+
+.campo-busqueda {
+    position: relative;
+    width: 100%;
+}
+
+.campo-busqueda i {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    font-size: 16px;
+    color: var(--texto-atenuado);
+    pointer-events: none;
+}
+
+.barra-filtrado .campo-busqueda input {
+    padding-left: 42px;
+}
+
+.barra-filtrado .contenedor-busqueda,
+.barra-filtrado .accion-filtro.filtro-etiquetado {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+}
+
+.barra-filtrado .contenedor-busqueda label,
+.barra-filtrado .accion-filtro.filtro-etiquetado label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--texto-principal);
+}
+
+.barra-filtrado .filtro-etiquetado select {
+    width: 100%;
+}
+
+.accion-rango-fecha {
+    flex-basis: 100%;
+    max-width: 680px;
+}
+
+.estado-vacio {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 10px;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.estado-vacio i {
+    font-size: 36px;
+    color: #94a3b8;
+    margin-bottom: 5px;
+}
+
+.estado-vacio h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--texto-principal);
+}
+
+.estado-vacio p {
+    font-size: 14px;
+    color: var(--texto-atenuado);
 }
 
 @media (max-width: 768px) {

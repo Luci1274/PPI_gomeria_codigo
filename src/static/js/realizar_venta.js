@@ -5,6 +5,25 @@ document.addEventListener('DOMContentLoaded', () => {
     const claveCarrito = 'ordenVentaCarrito';
     const claveDescuento = 'ordenVentaDescuento';
     let timerNotificacion;
+    const formatoMoneda = new Intl.NumberFormat('es-AR', {
+        style: 'currency',
+        currency: 'ARS',
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+
+    function formatearPrecio(valor) {
+        return formatoMoneda.format(Number(valor));
+    }
+
+    document.querySelectorAll('.tarjeta-producto').forEach(tarjeta => {
+        const precio = Number(tarjeta.dataset.precio);
+        const precioElemento = 
+            tarjeta.querySelector('.precio-producto');
+        if (precioElemento && Number.isFinite(precio)) {
+            precioElemento.textContent = formatearPrecio(precio);
+        }
+    });
 
     // ==========================================
     // 1. INICIALIZACIÓN Y FECHA ACTUAL
@@ -179,6 +198,17 @@ document.addEventListener('DOMContentLoaded', () => {
         contenedorLista.innerHTML = '';
         let subtotal = 0;
 
+        if (carrito.length === 0) {
+            contenedorLista.innerHTML = `
+                <div class="pedido-vacio">
+                    <i class="fa-solid fa-cart-shopping"
+                    aria-hidden="true"></i>
+                    <h3>El pedido está vacio</h3>
+                    <p>Seleccioná un producto
+                    para comenzar la venta.</p>
+                </div>
+            `;
+        }
         carrito.forEach((item, index) => {
             const importeItem = item.precio_unitario * item.cantidad;
 
@@ -193,7 +223,7 @@ document.addEventListener('DOMContentLoaded', () => {
             cantidad.textContent = `Cant: ${item.cantidad}`;
             const precio = document.createElement('span');
             precio.className = 'precio-item';
-            precio.textContent = `$${importeItem.toFixed(2)}`;
+            precio.textContent = formatearPrecio(importeItem);
             const btnEliminar = document.createElement('button');
             btnEliminar.type = 'button';
             btnEliminar.className = 'btn-eliminar';
@@ -219,9 +249,15 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         const descuento = obtenerDescuento();
         const total = redondearDinero(Math.max(0, subtotal - descuento));
-        if (subtotalElemento) subtotalElemento.textContent = `$${subtotal.toFixed(2)}`;
-        if (descuentoElemento) descuentoElemento.textContent = `$${descuento.toFixed(2)}`;
-        if (totalElemento) totalElemento.textContent = `$${total.toFixed(2)}`;
+        if (subtotalElemento) {
+            subtotalElemento.textContent = formatearPrecio(subtotal);
+        }
+        if (descuentoElemento) {
+            descuentoElemento.textContent = formatearPrecio(descuento);
+        }
+        if (totalElemento) {
+            totalElemento.textContent = formatearPrecio(total);
+        }
 
         contenedorLista.querySelectorAll('.btn-eliminar').forEach(btn => {
             btn.addEventListener('click', (e) => {
@@ -292,10 +328,15 @@ document.addEventListener('DOMContentLoaded', () => {
         const modalSubtotal = document.getElementById('modal-subtotal');
         const modalDescuento = document.getElementById('modal-descuento');
         const modalTotalFinal = document.getElementById('modal-total-final');
-        if (modalSubtotal) modalSubtotal.textContent = `$${subtotal.toFixed(2)}`;
-        if (modalDescuento) modalDescuento.textContent = `$${descuento.toFixed(2)}`;
-        if (modalTotalFinal) modalTotalFinal.textContent = `$${totalFinal.toFixed(2)}`;
-
+        if (modalSubtotal) {
+            modalSubtotal.textContent = formatearPrecio(subtotal);
+        }
+        if (modalDescuento) {
+            modalDescuento.textContent = formatearPrecio(descuento);
+        }
+        if (modalTotalFinal) {
+            modalTotalFinal.textContent = formatearPrecio(totalFinal);
+        }
         if (modalTablaBody) {
             modalTablaBody.innerHTML = '';
 
@@ -308,7 +349,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const celdaCantidad = document.createElement('td');
                 celdaCantidad.textContent = `${item.cantidad} unidad(es)`;
                 const celdaSubtotal = document.createElement('td');
-                celdaSubtotal.textContent = `$${subtotal.toFixed(2)}`;
+                celdaSubtotal.textContent = formatearPrecio(subtotal);
                 fila.append(celdaNombre, celdaCantidad, celdaSubtotal);
                 modalTablaBody.appendChild(fila);
             });

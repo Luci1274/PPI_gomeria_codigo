@@ -198,9 +198,19 @@ document.addEventListener('DOMContentLoaded', () => {
         tablaBody.innerHTML = '';
 
         if (ventas.length === 0) {
-            tablaBody.innerHTML = `<tr><td colspan="7" style="text-align:center;">No se encontraron registros</td></tr>`;
-            return;
-        }
+            tablaBody.innerHTML = `
+            <tr>
+                <td colspan="7">
+                    <div class="estado-vacio">
+                        <i class="fa-solid fa-receipt" aria-hidden="true"></i>
+                        <h3>No se encontraron ventas</h3>
+                        <p> No hay ventas que coincidan con los filtros seleccionados.</p>
+                    </div>
+                </td>
+            </tr>
+        `;
+        return;
+    }
 
         ventas.forEach(v => {
             const tr = document.createElement('tr');

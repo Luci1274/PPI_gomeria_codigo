@@ -77,7 +77,19 @@ body {
 }
 
 .contenedor-busqueda {
+    position: relative;
     min-width: 0;
+}
+
+.contenedor-busqueda i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    font-size: 16px;
+    color: var(--texto-atenuado);
+    pointer-events: none;
 }
 
 .contenedor-busqueda input,
@@ -96,7 +108,7 @@ body {
 
 .contenedor-busqueda input {
     width: 100%;
-    padding: 10px 14px;
+    padding: 10px 14px 10px 40px;
 }
 
 .contenedor-busqueda input:focus,
@@ -200,6 +212,19 @@ button.tarjeta-producto {
     font-weight: 700;
 }
 
+.stock-producto {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.stock-disponible {
+    color: #166534
+}
+
+.stock-agotado {
+    color: #b91c1c;
+}
+
 .catalogo-vacio,
 .resumen-vacio {
     grid-column: 1 / -1;
@@ -213,11 +238,12 @@ button.tarjeta-producto {
     position: sticky;
     top: 24px;
     display: flex;
-    height: min(640px, calc(100vh - 48px));
+    height: calc(100vh - 48px);
     max-height: calc(100vh - 48px);
     min-height: 0;
     flex-direction: column;
     padding: 20px;
+    overflow-y: auto;
 }
 
 .btn-carrito-pos,
@@ -278,8 +304,8 @@ button.tarjeta-producto {
 
 .lista-items-pedido {
     display: flex;
-    min-height: 0;
-    flex: 1 1 0;
+    min-height: 140px;
+    flex: 1 1 auto;
     flex-direction: column;
     gap: 10px;
     overflow-y: auto;
@@ -333,6 +359,35 @@ button.tarjeta-producto {
     color: var(--color-primario);
     font-size: 13px;
     font-weight: 700;
+}
+
+.pedido-vacio {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    gap: 8px;
+    padding: 15px 10px;
+    text-align: center;
+}
+
+.pedido-vacio i {
+    font-size: 32px;
+    color: #94a3b8;
+}
+
+.pedido-vacio h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--texto-principal);
+}
+
+.pedido-vacio p {
+    font-size: 12px;
+    color: var(--texto-atenuado);
+    line-height: 1.5;
 }
 
 .eliminar-producto,
