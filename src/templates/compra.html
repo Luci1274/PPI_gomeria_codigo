@@ -21,11 +21,17 @@
             <h3>Total Compras</h3>
             <p class="valor-metrica" id="metrica-total-compras">0</p>
         </div>
+        <div class="icono-metrica icono-compras">
+            <i class="fa-solid fa-truck" aria-hidden="true"></i>
+        </div>
     </div>
     <div class="tarjeta-metrica">
         <div class="datos-metrica">
             <h3>Total Productos Comprados</h3>
             <p class="valor-metrica" id="metrica-total-productos">0</p>
+        </div>
+        <div class="icono-metrica icono-productos">
+            <i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i>
         </div>
     </div>
 </section>
@@ -34,9 +40,13 @@
 {% block filtros %}
 <section class="barra-filtrado">
     <div class="contenedor-busqueda">
-        <input type="text" id="input-busqueda" placeholder="Buscar por N° orden o proveedor...">
+        <div class="campo-busqueda">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="input-busqueda" placeholder="Buscar por N° orden o proveedor...">
+        </div>
     </div>
-    <div class="accion-filtro">
+    <div class="accion-filtro filtro-etiquetado">
+        <label for="select-filtro-fecha">Periodo</label>
         <select class="filtro-seleccion" id="select-filtro-fecha">
             <option value="hoy">Hoy</option>
             <option value="semana">Últimos 7 días</option>
@@ -45,14 +55,16 @@
             <option value="todos">Todas las fechas</option>
         </select>
     </div>
-    <div class="accion-filtro">
+    <div class="accion-filtro filtro-etiquetado">
+        <label for="select-filtro-estado">Estado de compra</label>
         <select class="filtro-seleccion" id="select-filtro-estado">
             <option value="1">Activas</option>
             <option value="0">Anuladas</option>
             <option value="todos" selected>Todas</option>
         </select>
     </div>
-    <div class="accion-filtro">
+    <div class="accion-filtro filtro-etiquetado">
+        <label for="select-filtro-completo">Estado de entrega</label>
         <select class="filtro-seleccion" id="select-filtro-completo">
             <option value="1">Completas</option>
             <option value="0" selected>Incompletas</option>

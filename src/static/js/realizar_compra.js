@@ -115,10 +115,14 @@ document.addEventListener('DOMContentLoaded', () => {
         contenedorResumen.replaceChildren();
 
         if (carrito.length === 0) {
-            const vacio = document.createElement('p');
-            vacio.className = 'resumen-vacio';
-            vacio.textContent = 'Todavía no agregaste productos.';
-            contenedorResumen.appendChild(vacio);
+            contenedorResumen.innerHTML = `
+                <div class="pedido-vacio">
+                    <i class="fa-solid fa-cart-shopping"
+                    aria-hidden="true"></i>
+                    <h3>El pedido está vacio</h3>
+                    <p>Seleccioná un producto para comenzar la compra.</p>
+                </div>
+            `;
         }
 
         carrito.forEach((item, indice) => {

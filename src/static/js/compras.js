@@ -182,7 +182,19 @@ document.addEventListener('DOMContentLoaded', () => {
         tablaBody.innerHTML = '';
 
         if (compras.length === 0) {
-            tablaBody.innerHTML = `<tr><td colspan="8" style="text-align:center;">No se encontraron órdenes de compra</td></tr>`;
+            tablaBody.innerHTML = `
+            <tr>
+                <td colspan="8">
+                    <div class="estado-vacio">
+                        <i class="fa-solid fa-clipboard"
+                        aria-hidden="true"></i>
+                        <h3>No se encontraron órdenes de compra.</h3>
+                        <p>No hay compras que coincidan 
+                        con los filtros seleccionados.</p>
+                    </div>   
+                </td>
+            </tr>
+            `;
             return;
         }
 
