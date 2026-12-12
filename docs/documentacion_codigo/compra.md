@@ -104,12 +104,13 @@ El modal permite consultar el resumen y descargarlo como PDF con las bibliotecas
 La pantalla permite:
 
 - buscar productos por nombre y filtrar por tipo;
+- filtrar rápidamente los productos cuyo stock actual sea menor que su cantidad mínima; el filtro se combina con la búsqueda y la categoría. Los productos sin cantidad mínima no se consideran de stock bajo;
 - agregar productos al carrito haciendo clic; cada clic agrega una unidad;
 - quitar productos y consultar el total de unidades pedidas;
 - elegir un proveedor antes de revisar y registrar la orden;
 - abrir el resumen del carrito en una vista lateral, adaptada a pantallas pequeñas.
 
-El catálogo muestra el stock actual y la cantidad mínima como referencia. El carrito se guarda en `localStorage` con la clave `ordenCompraCarrito` al abrir la pantalla de proveedores. Al regresar, restaura solo productos que sigan presentes en el catálogo y cantidades enteras positivas; los elementos inválidos se descartan. El proveedor seleccionado no se guarda en ese carrito. Tras registrar la orden, se elimina el carrito guardado.
+El catálogo muestra el stock actual y la cantidad mínima como referencia. Si los filtros no encuentran productos, la pantalla muestra un mensaje en el catálogo. El carrito se guarda en `localStorage` con la clave `ordenCompraCarrito` al abrir la pantalla de proveedores. Al regresar, restaura solo productos que sigan presentes en el catálogo y cantidades enteras positivas; los elementos inválidos se descartan. El proveedor seleccionado no se guarda en ese carrito. Tras registrar la orden, se elimina el carrito guardado.
 
 ### `POST /api/compras/realizar`
 
