@@ -171,10 +171,21 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!proveedores || proveedores.length === 0) {
             tablaBody.innerHTML = `
                 <tr>
-                    <td colspan="8" class="texto-centro">No se encontraron proveedores.</td>
-                </tr>`;
-            return;
-        }
+                    <td colspan="8">
+                        <div class="estado-vacio">
+                            <i class="fa-solid fa-truck"
+                            aria-hidden="true"></i>
+
+                            <h3>No se encontraron proveedores</h3>
+
+                            <p>No hay proveedores que coincidan
+                            con los filtros seleccionados.</p>
+                        </div>
+                    </td>
+                </tr>
+            `;
+        return;
+    }
 
         proveedores.forEach(prov => {
             const tr = document.createElement('tr');
@@ -202,13 +213,24 @@ document.addEventListener('DOMContentLoaded', () => {
             agregarCelda(String(prov.idproveedor), 'texto-derecha');
             const celdaNombre = agregarCelda('', 'texto-izquierda');
             const nombre = document.createElement('strong');
-            nombre.textContent = `${prov.nombre || '-'} - ${prov.rubro || '-'}`;
-            celdaNombre.appendChild(nombre);
+            nombre.className = 'nombre-proveedor';
+            nombre.textContent = prov.nombre || '-';
+            const rubro = document.createElement('span');
+            rubro.className = 'rubro-proveedor';
+            rubro.textContent = prov.rubro || '-';
+            celdaNombre.append(nombre, rubro);
             agregarCelda(prov.cuit || '-', 'texto-derecha');
-            agregarCelda(
-                `${prov.ciudad || '-'} - ${prov.direccion || '-'}`,
-                'texto-izquierda'
-            );
+            const celdaDireccion = agregarCelda('', 'texto-izquierda');
+
+            const ciudad = document.createElement('span');
+            ciudad.className = 'ciudad-proveedor';
+            ciudad.textContent = prov.ciudad || '-';
+
+            const direccion = document.createElement('span');
+            direccion.className = 'direccion-proveedor';
+            direccion.textContent = prov.direccion || '-';
+
+            celdaDireccion.append(direccion, ciudad);
 
             const celdaTelefono = document.createElement('td');
             celdaTelefono.className = 'texto-derecha';

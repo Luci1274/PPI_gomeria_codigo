@@ -200,14 +200,17 @@ body {
 }
 
 .tabla-datos th {
-    padding: 16px;
+    padding: 16px 14px;
     border-bottom: 2px solid var(--color-borde);
-    background-color: #fafbfc;
+    background-color: #f1f5f9;
     color: var(--color-primario);
-    font-size: 13px;
+    font-size: 12px;
     font-weight: bold;
     letter-spacing: 0.5px;
     text-transform: uppercase;
+    text-align: center;
+    vertical-align: middle;
+    white-space: nowrap;
 }
 
 .tabla-datos td {
@@ -222,21 +225,15 @@ body {
     font-weight: 600;
 }
 
-.texto-derecha-negrita {
-    color: var(--color-primario);
-    font-weight: 700;
+.tabla-datos .texto-derecha {
     text-align: right;
 }
 
-.texto-derecha {
-    text-align: right;
-}
-
-.texto-izquierda {
+.tabla-datos .texto-izquierda {
     text-align: left;
 }
 
-.texto-centro {
+.tabla-datos .texto-centro {
     text-align: center;
 }
 

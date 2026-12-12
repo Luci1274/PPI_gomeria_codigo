@@ -1,5 +1,9 @@
 {% extends "plantailla_gestion.html" %}
 
+{% block estilos_pagina %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/proveedores.css') }}">
+{% endblock %}
+
 {% block titulo_documento %}Proveedor - Sistema Gomería{% endblock %}
 {% block titulo_pagina %}Gestión de Proveedores{% endblock %}
 {% block descripcion_pagina %}Administra y consulta de proveedores{% endblock %}
@@ -10,11 +14,14 @@
 {% endblock %}
 
 {% block metricas %}
-<section class="cuadricula-metricas">
+<section class="cuadricula-metricas metricas-proveedores">
     <div class="tarjeta-metrica">
         <div class="datos-metrica">
             <h3>Total Proveedores</h3>
-            <p class="valor-metrica" id="valor_metrica"></p>
+            <p class="valor-metrica" id="valor_metrica">0</p>
+        </div>
+        <div class="icono-metrica icono-proveedores">
+            <i class="fa-solid fa-truck" aria-hidden="true"></i>
         </div>
     </div>
 </section>
@@ -23,7 +30,10 @@
 {% block filtros %}
 <section class="barra-filtros">
     <div class="contenedor-busqueda">
-        <input type="text" id="input-busqueda" placeholder="Buscar por Nombre o CUIT...">
+        <div class="campo-busqueda">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input type="text" id="input-busqueda" placeholder="Buscar por Nombre o CUIT...">
+        </div>
     </div>
     <div class="acciones-filtros">
         <select class="filtro-seleccion" id="filtro-rubro">
@@ -43,7 +53,7 @@
 
 {% block cabecera_tabla %}
 <tr>
-    <th class="texto-derecha">COD.</th>
+    <th class="texto-derecha">Cod.</th>
     <th class="texto-izquierda">Nombre / Razón Social</th>
     <th class="texto-derecha">CUIT</th>
     <th class="texto-izquierda">Dirección</th>
