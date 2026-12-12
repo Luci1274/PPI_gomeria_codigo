@@ -41,7 +41,17 @@
     <div class="menu-pie">
         <div class="usuario-info">
             <p class="usuario-nombre" id="nombre-usuario">{{ session.get('nombre_usuario', 'Invitado') }}</p>
-            <p class="usuario-rol" id="usuario-rol">{{ session.get('tipo', 'Sin Rol') }}</p>
+            <p class="usuario-rol" id="usuario-rol">
+                {% if tipo_usuario == "AD" %}
+                    Administrador
+                {% elif tipo_usuario == "DEV" %}
+                    Desarrollador
+                {% elif tipo_usuario in ["EM", "EMPLEADO"] %}
+                    Empleado
+                {% else %}
+                    {{ session.get('tipo', 'Sin Rol') }}
+                {% endif %}
+            </p>
         </div>
     </div>
 </aside>
