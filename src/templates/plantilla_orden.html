@@ -1,4 +1,4 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 
 <head>
@@ -37,6 +37,7 @@
                             <option value="{{ t.tipo }}">{{ t.tipo.capitalize() }}</option>
                             {% endfor %}
                         </select>
+                        {% block filtro_stock %}{% endblock %}
                     </div>
                 </div>
                 <div class="grilla-productos">

@@ -3,6 +3,13 @@
 {% block titulo_documento %}Orden de compra - Sistema Gomería{% endblock %}
 {% block titulo_pagina %}Orden de Compra{% endblock %}
 
+{% block filtro_stock %}
+<select name="select-stock" id="select-stock" aria-label="Filtrar por nivel de stock">
+    <option value="todos">Todos los niveles de stock</option>
+    <option value="bajo">Solo stock bajo</option>
+</select>
+{% endblock %}
+
 {% block productos %}
     {% for p in listado_productos %}
     <button type="button" class="tarjeta-producto"
@@ -11,6 +18,7 @@
         data-tipo="{{ p.tipo }}"
         data-medidas="{{ p.medidas or '' }}"
         data-imagen="{{ p.imagen_producto or url_for('static', filename='image/default.png') }}"
+        data-stock-bajo="{{ 'true' if p.cantidad_actual is not none and p.cantidad_minima is not none and p.cantidad_actual < p.cantidad_minima else 'false' }}"
         aria-label="Agregar {{ p.nombre }} al pedido">
         <span class="img-producto">
             <img src="{{ p.imagen_producto or url_for('static', filename='image/default.png') }}" alt="">
@@ -27,6 +35,11 @@
     {% else %}
     <p class="catalogo-vacio">No hay productos disponibles para comprar.</p>
     {% endfor %}
+    {% if listado_productos %}
+    <p class="catalogo-vacio" id="catalogo-sin-resultados" role="status" hidden>
+        No hay productos que coincidan con los filtros seleccionados.
+    </p>
+    {% endif %}
 {% endblock %}
 
 {% block campos_resumen %}

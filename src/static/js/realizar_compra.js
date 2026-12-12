@@ -4,6 +4,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const cartelMensaje = document.getElementById('cartel-mensaje');
     const inputBuscar = document.getElementById('buscar-producto');
     const selectCategoria = document.getElementById('select-categoria');
+    const selectStock = document.getElementById('select-stock');
+    const catalogoSinResultados = document.getElementById('catalogo-sin-resultados');
     const selectProveedor = document.getElementById('select-proveedor');
     const contenedorResumen = document.getElementById('lista-resumen');
     const cantidadTotal = document.getElementById('cantidad-total');
@@ -192,19 +194,30 @@ document.addEventListener('DOMContentLoaded', () => {
     function filtrarProductos() {
         const texto = inputBuscar?.value.trim().toLocaleLowerCase('es') || '';
         const tipoSeleccionado = selectCategoria?.value.toLocaleLowerCase('es') || 'todos';
+        const soloStockBajo = selectStock?.value === 'bajo';
+        let productosVisibles = 0;
 
         document.querySelectorAll('.tarjeta-producto').forEach((tarjeta) => {
             const nombre = (tarjeta.dataset.nombre || '').toLocaleLowerCase('es');
             const tipo = (tarjeta.dataset.tipo || '').toLocaleLowerCase('es');
-            tarjeta.style.display = nombre.includes(texto)
+            const esStockBajo = tarjeta.dataset.stockBajo === 'true';
+            const coincide = nombre.includes(texto)
                 && (tipoSeleccionado === 'todos' || tipo === tipoSeleccionado)
-                ? 'flex'
-                : 'none';
+                && (!soloStockBajo || esStockBajo);
+
+            tarjeta.style.display = coincide ? 'flex' : 'none';
+            if (coincide) productosVisibles += 1;
         });
+
+        if (catalogoSinResultados) {
+            catalogoSinResultados.hidden = productosVisibles > 0;
+        }
     }
 
     inputBuscar?.addEventListener('input', filtrarProductos);
     selectCategoria?.addEventListener('change', filtrarProductos);
+    selectStock?.addEventListener('change', filtrarProductos);
+    filtrarProductos();
 
     contenedorResumen?.addEventListener('click', (event) => {
         const boton = event.target.closest('.eliminar-producto');

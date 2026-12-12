@@ -120,9 +120,17 @@ body {
 }
 
 .filtros-categoria select {
+    box-sizing: border-box;
+    width: 100%;
     max-width: 100%;
     padding: 10px 14px;
     cursor: pointer;
+}
+
+.filtros-categoria {
+    display: grid;
+    min-width: 0;
+    gap: 12px;
 }
 
 .grilla-productos {
