@@ -164,38 +164,153 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!empleados || empleados.length === 0) {
             tablaBody.innerHTML = `
                 <tr>
-                    <td colspan="6" class="texto-centro">No se encontraron empleados.</td>
-                </tr>`;
+                    <td colspan="6">
+                        <div class="estado-vacio">
+                            <i class="fa-solid fa-users"></i>
+                            <h3>No se encontraron empleados</h3>
+                            <p>No hay empleados que coincidan con los filtros seleccionados.</p>
+                        </div>
+                    </td>
+                </tr>
+                `;
             return;
         }
 
         empleados.forEach(emp => {
             const tr = document.createElement('tr');
-            const esActivo = Number(emp.activo) === 1;
-            if (!esActivo) {
-                tr.classList.add('desactivado');
-            }
-            const idEmp = emp.idempleado || emp.id;
+        const esActivo = Number(emp.activo) === 1;
+        const esAdministrador = emp.rol === 'AD';
+        const idEmp = emp.idempleado || emp.id;
 
-            tr.innerHTML = `
-                <td class="texto-izquierda"><strong>${emp.nombre || '-'}</strong></td>
-                <td><a href="mailto:${emp.email || '-'}" target="_blank">${emp.email || '-'}</a></td>
-                <td class="texto-derecha"><a href="https://wa.me/${emp.telefono || '-'}" target="_blank">${emp.telefono || '-'}</a></td>
-                <td>${emp.rol || '-'}</td>
-                <td><span class="estado-badge ${esActivo ? 'activo' : 'inactivo'}">${esActivo ? 'Activo' : 'No Activo'}</span></td>
-                <td>
-                    <div class="btn-acciones">
-                        ${esActivo
-                            ? `<button class="btn-accion btn-editar" data-id="${idEmp}">Modificar</button>
-                               <button class="btn-accion borrar btn-eliminar" data-id="${idEmp}">Eliminar</button>`
-                            : `<button class="btn-accion btn-activar" data-id="${idEmp}">Reactivar</button>`}
-                    </div>
-                </td>
-            `;
+        if (!esActivo) {
+            tr.classList.add('desactivado');
+        }
 
-            tablaBody.appendChild(tr);
+        // Estructura de la fila
+        tr.innerHTML = `
+            <td class="texto-izquierda">
+                <strong class="nombre-empleado"></strong>
+            </td>
+
+            <td class="celda-email"></td>
+
+            <td class="texto-derecha celda-telefono"></td>
+
+            <td>
+                <span class="rol-badge"></span>
+            </td>
+
+            <td>
+                <span class="estado-badge"></span>
+            </td>
+
+            <td>
+                <div class="btn-acciones">
+                    ${esActivo
+                        ? `<button class="btn-accion btn-editar">
+                               Modificar
+                           </button>
+
+                           <button class="btn-accion borrar btn-eliminar">
+                               Eliminar
+                           </button>`
+
+                        : `<button class="btn-accion btn-activar">
+                               Reactivar
+                           </button>`}
+                </div>
+            </td>
+        `;
+
+        // Nombre
+        tr.querySelector('.nombre-empleado').textContent =
+            emp.nombre || '-';
+
+        // Correo electrónico
+        const celdaEmail = tr.querySelector('.celda-email');
+        const email = String(emp.email || '').trim();
+
+        if (email && email !== '-') {
+
+            const enlaceEmail = document.createElement('a');
+
+            enlaceEmail.className = 'enlace-contacto';
+            enlaceEmail.href = `mailto:${email}`;
+            enlaceEmail.textContent = email;
+
+            celdaEmail.appendChild(enlaceEmail);
+
+        } else {
+
+            celdaEmail.textContent = '—';
+            celdaEmail.classList.add('sin-contacto');
+
+        }
+
+        // Teléfono
+        const celdaTelefono = tr.querySelector('.celda-telefono');
+        const telefono = String(emp.telefono || '').trim();
+        const telefonoLimpio = telefono.replace(/\D/g, '');
+
+        if (telefonoLimpio) {
+
+            const enlaceTelefono = document.createElement('a');
+
+            enlaceTelefono.className = 'enlace-contacto';
+            enlaceTelefono.href = `https://wa.me/${telefonoLimpio}`;
+            enlaceTelefono.target = '_blank';
+            enlaceTelefono.rel = 'noopener noreferrer';
+            enlaceTelefono.textContent = telefono;
+
+            celdaTelefono.appendChild(enlaceTelefono);
+
+        } else {
+
+            celdaTelefono.textContent = '—';
+            celdaTelefono.classList.add('sin-contacto');
+
+        }
+
+        // Rol
+        const rolBadge = tr.querySelector('.rol-badge');
+
+        rolBadge.classList.add(
+            esAdministrador ? 'administrador' : 'empleado'
+        );
+
+        const iconoRol = document.createElement('i');
+
+        iconoRol.className = esAdministrador
+            ? 'fa-solid fa-user-shield'
+            : 'fa-solid fa-user';
+
+        iconoRol.setAttribute('aria-hidden', 'true');
+
+        rolBadge.append(
+            iconoRol,
+            document.createTextNode(
+                esAdministrador ? 'Administrador' : (emp.rol || '-')
+            )
+        );
+
+        // Estado
+        const estadoBadge = tr.querySelector('.estado-badge');
+
+        estadoBadge.classList.add(
+            esActivo ? 'activo' : 'inactivo'
+        );
+
+        estadoBadge.textContent =
+            esActivo ? 'Activo' : 'Inactivo';
+
+        // Identificadores de los botones
+        tr.querySelectorAll('.btn-accion').forEach(boton => {
+            boton.dataset.id = idEmp;
         });
-    }
+
+        tablaBody.appendChild(tr);
+    });
+}
 
     // --- DELEGACIÓN DE EVENTOS EN LA TABLA ---
 

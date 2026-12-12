@@ -1,0 +1,103 @@
+.cuadricula-metricas.metricas-empleados {
+    grid-template-columns: minmax(0, 340px);
+}
+
+.metricas-empleados .tarjeta-metrica {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.icono-metrica {
+    width: 60px;
+    height: 60px;
+    border-radius: 10px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 26px;
+    flex-shrink: 0;
+}
+
+.icono-empleados {
+    background-color: #e0e7ff;
+    color: #4338ca;
+}
+
+.contenedor-busqueda .campo-busqueda {
+    position: relative;
+    width: 100%;
+}
+
+.contenedor-busqueda .campo-busqueda i {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    font-size: 16px;
+    color: #64748b;
+    pointer-events: none;
+}
+
+.contenedor-busqueda .campo-busqueda input {
+    width: 100%;
+    padding-left: 42px;
+    box-sizing: border-box;
+}
+
+.rol-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    padding: 5px 10px;
+    border-radius: 6px;
+
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.rol-badge.administrador {
+    background-color: #e0e7ff;
+    color: #4338ca;
+}
+
+.rol-badge.empleado {
+    background-color: #f1f5f9;
+    color: #475569;
+}
+
+.estado-vacio {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 10px;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.estado-vacio i {
+    font-size: 36px;
+    color: #94a3b8;
+    margin-bottom: 5px;
+}
+
+.estado-vacio h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--texto-principal);
+}
+
+.estado-vacio p {
+    font-size: 14px;
+    color: var(--texto-atenuado);
+}

@@ -1,16 +1,23 @@
 {% extends "plantailla_gestion.html" %}
 
+{% block estilos_pagina %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/empleados.css') }}">
+{% endblock %}
+
 {% block titulo_documento %}Empleados - Sistema Gomería{% endblock %}
 {% block titulo_pagina %}Gestión de Empleados{% endblock %}
 {% block descripcion_pagina %}Administra y consulta los empleados{% endblock %}
 
 {% block metricas %}
-<section class="cuadricula-metricas">
+<section class="cuadricula-metricas metricas-empleados">
     <div class="tarjeta-metrica">
         <div class="datos-metrica">
             <h3>Total Empleados</h3>
             <p class="valor-metrica" id="valor_metrica">0</p>
         </div>
+        <div class="icono-metrica icono-empleados">
+            <i class="fa-solid fa-users-gear" aria-hidden="true"></i>
+        </div> 
     </div>
 </section>
 {% endblock %}
@@ -18,7 +25,10 @@
 {% block filtros %}
 <section class="barra-filtros">
     <div class="contenedor-busqueda">
-        <input type="text" id="input-busqueda" placeholder="Buscar por nombre, correo o teléfono...">
+        <div class="campo-busqueda">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden=""></i>
+            <input type="text" id="input-busqueda" placeholder="Buscar por nombre, correo o teléfono...">
+        </div>
     </div>
     <div class="acciones-filtros">
         <select class="filtro-seleccion" id="filtro-rol">
