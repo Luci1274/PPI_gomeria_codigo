@@ -52,14 +52,29 @@ function actualizarMetricas(datos) {
 }
 
 // Renderiza dinámicamente la tabla de últimas ventas
+const formatoMoneda = new Intl.NumberFormat('es-AR', {
+    style: 'currency',
+    currency: 'ARS',
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+});
 function actualizarTablaVentas(ventas) {
     const tbody = document.getElementById("tabla-ultimas-ventas");
     tbody.innerHTML = "";
 
     if (!ventas || ventas.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;">No hay ventas recientes.</td></tr>`;
-        return;
-    }
+        tbody.innerHTML = `<tr>
+                <td colspan="4">
+                    <div class="estado-vacio">
+                        <i class="fa-solid fa-receipt"></i>
+                        <h3>No hay ventas recientes</h3>
+                        <p>Todavía no se registraron ventas durante el día.</p>
+                    </div>
+                </td>
+            </tr>
+        `;
+    return;
+}
 
     ventas.forEach(venta => {
         // Validar nombre completo del cliente
@@ -76,13 +91,31 @@ function actualizarTablaVentas(ventas) {
         // Validar forma de pago
         const formaPago = venta.forma_pago || "No registrado";
 
+        const estado = String(venta.estado);
+        const textoEstado = estado === "1"
+            ? "Completada"
+            : estado === "0" ? "Con deuda" : "Sin estado";
+
+        const claseEstado = estado === "1"
+            ? "completada"
+            : estado === "0" ? "pendiente" : "desconocido";
+
         const fila = document.createElement("tr");
         fila.innerHTML = `
-            <td>${clienteNombre}</td>
-            <td>$${totalVenta}</td>
-            <td>${formaPago}</td>
-            <td>${venta.estado || 'completa'}</td>
+            <td class="texto-izquierda"></td>
+            <td class="texto-derecha total-venta"></td>
+            <td class="texto-centro"></td>
+            <td class="texto-centro">
+                <span class="estado-badge ${claseEstado}">
+                    ${textoEstado}
+                </span>
+            </td>
         `;
+
+        fila.cells[0].textContent = clienteNombre;
+        fila.cells[1].textContent = formatoMoneda.format(Number(totalVenta));
+        fila.cells[2].textContent = formaPago;
+
         tbody.appendChild(fila);
     });
 }
