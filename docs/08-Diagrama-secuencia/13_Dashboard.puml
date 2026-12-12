@@ -1,0 +1,61 @@
+@startuml dashboard
+title Diagrama de secuencia: cargar pantalla principal
+actor "Usuario autenticado" as Usuario
+participant "pantalla_principal.html / pantalla_principal.js" as IU
+participant "app.py" as API
+participant "comandos_db_pantalla_inicial.py" as Datos
+database "MySQL" as DB
+
+Usuario -> IU: abrir /
+IU -> API: GET /
+activate API
+API -> API: proteger_rutas(): comprobar sesión
+alt no existe sesión
+  API --> IU: redirect /iniciar_sesion
+  deactivate API
+  IU --> Usuario: mostrar pantalla de acceso
+else sesión válida
+  API -> API: obtener nombre de usuario de session
+  API --> IU: 200 pantalla_principal.html
+  deactivate API
+  IU -> IU: inicializar fecha y ejecutar JavaScript
+  IU -> API: GET /api/datos-dashboard
+  activate API
+  API -> API: validar sesión para la API
+  API -> Datos: mostrar()
+  activate Datos
+  Datos -> DB: conectar y consultar productos activos
+  activate DB
+  Datos -> DB: contar clientes activos y ventas activas de hoy
+  Datos -> DB: consultar hasta 5 ventas activas de hoy
+  Datos -> DB: consultar productos con stock bajo
+  alt consultas exitosas
+    DB --> Datos: métricas, últimas ventas y productos bajos
+    deactivate DB
+    Datos --> API: datos, True
+    deactivate Datos
+    API --> IU: 200 JSON del dashboard
+    deactivate API
+    IU -> IU: actualizar métricas y tablas
+    alt listas sin resultados
+      IU -> IU: mostrar estados vacíos en las tablas
+    else hay resultados
+      IU -> IU: mostrar ventas y alertas de stock
+    end
+    IU --> Usuario: visualizar resumen operativo
+    note right of IU
+      La consulta se repite automáticamente cada 10 segundos.
+      Los accesos rápidos dependen del tipo de usuario.
+    end note
+  else error de consulta
+    DB --> Datos: error MySQL
+    deactivate DB
+    Datos --> API: datos vacíos, False
+    deactivate Datos
+    API --> IU: 500 Error de base de datos
+    deactivate API
+    IU -> IU: mostrar cartel de error
+    IU --> Usuario: conservar pantalla e informar el problema
+  end
+end
+@enduml

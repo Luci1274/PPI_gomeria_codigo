@@ -1,0 +1,65 @@
+@startuml iniciar_sesion
+title Diagrama de secuencia: iniciar sesión
+actor Usuario
+participant "iniciar_sesion.html / login.js" as IU
+participant "empleados_rutas.py" as API
+participant "Usuario" as Modelo
+database "MySQL" as DB
+participant "Sesión Flask" as Sesion
+
+Usuario -> IU: abrir /iniciar_sesion
+IU -> API: GET /iniciar_sesion
+activate API
+API --> IU: 200 HTML de acceso y registro
+deactivate API
+
+Usuario -> IU: ingresar usuario, contraseña y opción recordar
+activate IU
+IU -> API: POST /api/iniciar_sesion\n{usuario, contraseña, recordar}
+activate API
+API -> DB: probar_conexion()
+activate DB
+alt base de datos no disponible
+  DB --> API: conexión fallida
+  deactivate DB
+  API --> IU: 500 Base de datos fuera de línea
+  deactivate API
+  IU --> Usuario: mostrar error de conexión
+  deactivate IU
+else conexión disponible
+  DB --> API: conexión disponible
+  deactivate DB
+  API -> Modelo: verificar_credenciales(usuario, contraseña)
+  activate Modelo
+  Modelo -> DB: buscar empleado activo por nombre de usuario
+  activate DB
+  DB --> Modelo: empleado y hash / sin resultados
+  deactivate DB
+  Modelo -> Modelo: comprobar hash de contraseña
+  alt error al consultar credenciales
+    Modelo --> API: False
+    API --> IU: 500 Error al validar las credenciales
+    deactivate Modelo
+    deactivate API
+    IU --> Usuario: mostrar error
+    deactivate IU
+  else credenciales incorrectas o cuenta inactiva
+    Modelo --> API: None
+    API --> IU: 401 Credenciales incorrectas
+    deactivate Modelo
+    deactivate API
+    IU --> Usuario: informar credenciales inválidas
+    deactivate IU
+  else credenciales válidas
+    Modelo --> API: id, tipo y nombre de usuario
+    deactivate Modelo
+    API -> Sesion: guardar id, nombre y tipo\nconfigurar duración según «Recordar»
+    Sesion --> API: sesión actualizada
+    API --> IU: 200 Inicio exitoso\n{redireccion: "/"}
+    deactivate API
+    IU -> IU: mostrar confirmación y redirigir
+    IU --> Usuario: abrir pantalla principal
+    deactivate IU
+  end
+end
+@enduml

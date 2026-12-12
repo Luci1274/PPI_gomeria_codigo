@@ -1,0 +1,86 @@
+@startuml registrar_empleado
+title Diagrama de secuencia: registrar empleado
+actor Usuario
+participant "iniciar_sesion.html / login.js" as IU
+participant "empleados_rutas.py" as API
+participant "Usuario" as Modelo
+database "MySQL" as DB
+
+Usuario -> IU: abrir registro e ingresar datos
+activate IU
+IU -> IU: comparar contraseña y confirmación\nobtener teléfono internacional
+alt las contraseñas no coinciden
+  IU --> Usuario: mostrar error, no enviar solicitud
+  deactivate IU
+else las contraseñas coinciden
+  IU -> API: POST /api/registrarse\n{nombre, correo, teléfono, contraseña}
+  activate API
+  API -> DB: probar_conexion()
+  activate DB
+  alt base de datos no disponible
+    DB --> API: conexión fallida
+    deactivate DB
+    API --> IU: 500 Base de datos fuera de línea
+    deactivate API
+    IU --> Usuario: informar error
+    deactivate IU
+  else conexión disponible
+    DB --> API: conexión disponible
+    deactivate DB
+    API -> API: validar nombre y contraseña obligatorios
+    alt faltan datos obligatorios
+      API --> IU: 400 Datos obligatorios inválidos
+      deactivate API
+      IU --> Usuario: mostrar error de validación
+      deactivate IU
+    else datos válidos
+      API -> Modelo: existe_usuario(nombre)
+      activate Modelo
+      Modelo -> DB: consultar nombre de usuario
+      activate DB
+      DB --> Modelo: existe / no existe
+      deactivate DB
+      alt error al comprobar nombre
+        Modelo --> API: None
+        API --> IU: 500 No se pudo validar el nombre
+        deactivate Modelo
+        deactivate API
+        IU --> Usuario: informar error
+        deactivate IU
+      else nombre ya registrado
+        Modelo --> API: True
+        API --> IU: 400 Usuario existente
+        deactivate Modelo
+        deactivate API
+        IU --> Usuario: solicitar otro nombre
+        deactivate IU
+      else nombre disponible
+        Modelo --> API: False
+        API -> Modelo: crear_usuario()
+        Modelo -> DB: insertar empleado con contraseña hasheada\n tipo Empleado y estado activo
+        activate DB
+        alt alta exitosa
+          DB --> Modelo: id de empleado y commit
+          deactivate DB
+          Modelo --> API: id de usuario
+          deactivate Modelo
+          API --> IU: 200 Registro exitoso\n{redireccion: "/iniciar_sesion"}
+          deactivate API
+          IU -> IU: mostrar confirmación y redirigir
+          IU --> Usuario: volver a inicio de sesión
+          deactivate IU
+        else error al insertar
+          DB --> Modelo: error y rollback
+          deactivate DB
+          Modelo --> API: None
+          deactivate Modelo
+          API --> IU: 500 Error al registrar el usuario
+          deactivate API
+          IU --> Usuario: informar error de registro
+          deactivate IU
+        end
+      end
+    end
+  end
+end
+@enduml
