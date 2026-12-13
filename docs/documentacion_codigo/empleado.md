@@ -11,7 +11,7 @@ El módulo reúne el inicio de sesión, registro público, recuperación de cont
 - Control global de sesión y roles: `src/app.py`; lista de rutas públicas predeterminada: `src/config.py`.
 - Esquema de referencia: `docs/estructura_y_datos_DB_27_11_2026.sql`.
 
-La vista de gestión extiende `src/templates/plantailla_gestion.html` y carga `src/static/css/gestion.css` y `src/static/css/navbar.css`. La pantalla de acceso usa `src/static/css/iniciar_sesion.css`.
+La vista de gestión extiende `src/templates/` y carga `src/static/css/gestion.css` y `src/static/css/navbar.css`. La pantalla de acceso usa `src/static/css/iniciar_sesion.css`.
 
 La visión general de la aplicación, la autorización global, la configuración y las relaciones de la base de datos están en la [documentación general del sistema](./sistema_y_base_de_datos.md). Este documento detalla los flujos de acceso y gestión de empleados.
 

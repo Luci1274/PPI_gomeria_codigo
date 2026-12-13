@@ -10,7 +10,7 @@ Archivos principales:
 - Acceso a datos: `src/modulos/comandos_db/comandos_db_compra.py`.
 - Listado y detalle: `src/templates/compra.html` y `src/static/js/compras.js`.
 - Alta de órdenes: `src/templates/orden_compra.html` y `src/static/js/realizar_compra.js`.
-- Plantillas base: `src/templates/plantilla_orden.html` y `src/templates/plantailla_gestion.html`.
+- Plantillas base: `src/templates/plantilla_orden.html` y `src/templates/plantilla_gestion.html`.
 
 ## Rutas
 
