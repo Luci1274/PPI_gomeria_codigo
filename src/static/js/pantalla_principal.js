@@ -129,7 +129,7 @@ function actualizarTablaStock(productos) {
         tbody.innerHTML = `<tr>
             <td colspan="${puedeGestionarCompras ? 3: 2}">
                 <div class="estado-vacio">
-                    <i class="fa-solid fa-circle-check aria-hidden="true"></i>
+                    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
                     <h3>No hay alertas de stock</h3>
                     <p>Todos los productos cuentan con stock suficiente.</p>    
                 </div>

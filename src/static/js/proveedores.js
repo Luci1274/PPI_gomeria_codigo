@@ -150,7 +150,7 @@ document.addEventListener('DOMContentLoaded', () => {
             console.error('Error al cargar proveedores:', error);
             tablaBody.innerHTML = `
             <tr>
-                <td colspan="9">
+                <td colspan="8">
                     <div class="estado-vacio estado-error">
                         <i class="fa-solid fa-triangle-exclamation"
                         aria-hidden="true"></i>

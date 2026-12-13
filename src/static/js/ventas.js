@@ -231,7 +231,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!estaActiva) tr.classList.add('desactivado');
             tr.innerHTML = `
                 <td class="texto-centro">#${escaparHTML(v.idventa)}</td>
-                <td class="texto-centroo">${escaparHTML(v.fecha)}</td>
+                <td class="texto-centro">${escaparHTML(v.fecha)}</td>
                 <td class="texto-izquierda">${escaparHTML(v.cliente)}</td>
                 <td class="texto-derecha">${escaparHTML(v.cantidad_total_productos)} unidades</td>
                 <td class="texto-derecha">$${escaparHTML(Number(v.precio_total).toLocaleString())}</td>

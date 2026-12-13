@@ -162,7 +162,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <i class="fa-solid fa-triangle-exclamation"
                             aria-hidden="true"></i>
 
-                            <h3>No se pudo cargar el los clientes</h3>
+                            <h3>No se pudo cargar los clientes</h3>
 
                             <p>Intentá nuevamente en unos instantes.</p>
                         </div>
@@ -222,12 +222,12 @@ document.addEventListener('DOMContentLoaded', () => {
             tr.innerHTML = `
                 <td class="texto-izquierda"><strong>${nombreCompleto}</strong></td>
                 <td class="texto-centro">${cli.cuit || cli.dni || '-'}</td>
-                <td class="celda-contacto" "texto-izquierda"></td>
+                <td class="celda-contacto texto-izquierda"></td>
                 <td class="texto-izquierda">${cli.ciudad || '-'}</td>
-                <td class="izquierda">${cli.direccion || '-'}</td>
+                <td class="texto-izquierda">${cli.direccion || '-'}</td>
                 <td class="texto-derecha">${cli.deuda || '-'}</td>
                 <td class="texto-centro">${estadoHTML}</td>
-                <td class"texto-centro">
+                <td class="texto-centro">
                     <div class="btn-acciones">
                         ${esActivo
                             ? `<button class="btn-accion editar btn-editar" data-id="${idCliente}" title="Editar">Modificar</button>

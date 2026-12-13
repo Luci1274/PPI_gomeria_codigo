@@ -130,7 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <i class="fa-solid fa-triangle-exclamation"
                         aria-hidden="true"></i>
 
-                        <h3>No se pudo cargar el inventario</h3>
+                        <h3>No se pudo cargar los empleados</h3>
 
                         <p>Intentá nuevamente en unos instantes.</p>
                     </div>
