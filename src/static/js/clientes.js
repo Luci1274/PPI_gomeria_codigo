@@ -155,7 +155,20 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch (error) {
             console.error('Error al cargar clientes:', error);
             if (tablaBody) {
-                tablaBody.innerHTML = `<tr><td colspan="8" class="texto-centro">Error de conexión al cargar datos.</td></tr>`;
+                tablaBody.innerHTML = `
+                <tr>
+                    <td colspan="8">
+                        <div class="estado-vacio estado-error">
+                            <i class="fa-solid fa-triangle-exclamation"
+                            aria-hidden="true"></i>
+
+                            <h3>No se pudo cargar el los clientes</h3>
+
+                            <p>Intentá nuevamente en unos instantes.</p>
+                        </div>
+                    </td>
+                </tr>
+                `;
             }
         }
     }
@@ -179,8 +192,18 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!clientes || clientes.length === 0) {
             tablaBody.innerHTML = `
                 <tr>
-                    <td colspan="8" class="texto-centro">No se encontraron clientes.</td>
-                </tr>`;
+                    <td colspan="8">
+                        <div class="estado-vacio">
+                            <i class="fa-solid fa-users"
+                            aria-hidden="true"></i>
+
+                            <h3>No se encontraron clientes</h3>
+
+                            <p>No hay clientes para mostrar con los criterios actuales.</p>
+                        </div>
+                    </td>
+                </tr>
+            `;
             return;
         }
 
@@ -198,13 +221,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
             tr.innerHTML = `
                 <td class="texto-izquierda"><strong>${nombreCompleto}</strong></td>
-                <td class="texto-derecha">${cli.cuit || cli.dni || '-'}</td>
-                <td class="celda-contacto"></td>
-                <td>${cli.ciudad || '-'}</td>
-                <td>${cli.direccion || '-'}</td>
+                <td class="texto-centro">${cli.cuit || cli.dni || '-'}</td>
+                <td class="celda-contacto" "texto-izquierda"></td>
+                <td class="texto-izquierda">${cli.ciudad || '-'}</td>
+                <td class="izquierda">${cli.direccion || '-'}</td>
                 <td class="texto-derecha">${cli.deuda || '-'}</td>
-                <td>${estadoHTML}</td>
-                <td>
+                <td class="texto-centro">${estadoHTML}</td>
+                <td class"texto-centro">
                     <div class="btn-acciones">
                         ${esActivo
                             ? `<button class="btn-accion editar btn-editar" data-id="${idCliente}" title="Editar">Modificar</button>

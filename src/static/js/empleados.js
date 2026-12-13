@@ -123,7 +123,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
         } catch (error) {
             console.error('Error al cargar empleados:', error);
-            tablaBody.innerHTML = `<tr><td colspan="6" class="texto-centro">Error de conexión al cargar datos.</td></tr>`;
+            tablaBody.innerHTML = `
+            <tr>
+                <td colspan="6">
+                    <div class="estado-vacio estado-error">
+                        <i class="fa-solid fa-triangle-exclamation"
+                        aria-hidden="true"></i>
+
+                        <h3>No se pudo cargar el inventario</h3>
+
+                        <p>Intentá nuevamente en unos instantes.</p>
+                    </div>
+                </td>
+            </tr>
+            `;
         }
     }
 
@@ -192,19 +205,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 <strong class="nombre-empleado"></strong>
             </td>
 
-            <td class="celda-email"></td>
+            <td class="celda-email texto-izquierda"></td>
 
-            <td class="texto-derecha celda-telefono"></td>
+            <td class="celda-telefono texto-izquierda"></td>
 
-            <td>
+            <td class="texto-centro">
                 <span class="rol-badge"></span>
             </td>
 
-            <td>
+            <td class="texto-centro">
                 <span class="estado-badge"></span>
             </td>
 
-            <td>
+            <td class="texto-centro">
                 <div class="btn-acciones">
                     ${esActivo
                         ? `<button class="btn-accion btn-editar">

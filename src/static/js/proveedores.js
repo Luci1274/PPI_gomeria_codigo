@@ -148,7 +148,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
         } catch (error) {
             console.error('Error al cargar proveedores:', error);
-            tablaBody.innerHTML = `<tr><td colspan="8" class="texto-centro">Error de conexión al cargar datos.</td></tr>`;
+            tablaBody.innerHTML = `
+            <tr>
+                <td colspan="9">
+                    <div class="estado-vacio estado-error">
+                        <i class="fa-solid fa-triangle-exclamation"
+                        aria-hidden="true"></i>
+
+                        <h3>No se pudo cargar los proveedores</h3>
+
+                        <p>Intentá nuevamente en unos instantes.</p>
+                    </div>
+                </td>
+            </tr>
+            `;
         }
     }
 
@@ -210,7 +223,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 return boton;
             };
 
-            agregarCelda(String(prov.idproveedor), 'texto-derecha');
+            agregarCelda(String(prov.idproveedor), 'texto-centro');
             const celdaNombre = agregarCelda('', 'texto-izquierda');
             const nombre = document.createElement('strong');
             nombre.className = 'nombre-proveedor';
@@ -219,7 +232,7 @@ document.addEventListener('DOMContentLoaded', () => {
             rubro.className = 'rubro-proveedor';
             rubro.textContent = prov.rubro || '-';
             celdaNombre.append(nombre, rubro);
-            agregarCelda(prov.cuit || '-', 'texto-derecha');
+            agregarCelda(prov.cuit || '-', 'texto-centro');
             const celdaDireccion = agregarCelda('', 'texto-izquierda');
 
             const ciudad = document.createElement('span');
@@ -233,7 +246,7 @@ document.addEventListener('DOMContentLoaded', () => {
             celdaDireccion.append(direccion, ciudad);
 
             const celdaTelefono = document.createElement('td');
-            celdaTelefono.className = 'texto-derecha';
+            celdaTelefono.className = 'texto-izquierda';
             const telefono = String(prov.telefono || '-');
             const telefonoWhatsApp = telefono.replace(/\D/g, '');
             if (telefonoWhatsApp) {
@@ -249,7 +262,7 @@ document.addEventListener('DOMContentLoaded', () => {
             tr.appendChild(celdaTelefono);
 
             const celdaEmail = document.createElement('td');
-            celdaEmail.className = 'texto-centro';
+            celdaEmail.className = 'texto-izquierda';
             const email = String(prov.mail || '');
             if (email) {
                 const enlaceEmail = document.createElement('a');

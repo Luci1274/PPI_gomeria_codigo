@@ -367,34 +367,6 @@
     width: 100%;
 }
 
-.estado-vacio {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-
-    gap: 10px;
-    padding: 30px 20px;
-    text-align: center;
-}
-
-.estado-vacio i {
-    font-size: 36px;
-    color: #94a3b8;
-    margin-bottom: 5px;
-}
-
-.estado-vacio h3 {
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--texto-principal);
-}
-
-.estado-vacio p {
-    font-size: 14px;
-    color: var(--texto-atenuado);
-}
-
 @media (max-width: 768px) {
     .cuadricula-metricas {
         gap: 16px;

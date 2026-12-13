@@ -163,9 +163,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
         } catch (error) {
             console.error('Error al cargar productos:', error);
-            tablaBody.innerHTML = `<tr><td colspan="9" class="texto-centro">Error de conexión al cargar datos.</td></tr>`;
+            tablaBody.innerHTML = `
+                <tr>
+                    <td colspan="9">
+                        <div class="estado-vacio estado-error">
+                            <i class="fa-solid fa-triangle-exclamation"
+                            aria-hidden="true"></i>
+
+                            <h3>No se pudo cargar el inventario</h3>
+
+                            <p>Intentá nuevamente en unos instantes.</p>
+                        </div>
+                    </td>
+                </tr>
+            `;
+            }
         }
-    }
 
     // 👈 FUNCIÓN PARA ACTUALIZAR ESTADO DE LOS BOTONES Y TEXTO
     function actualizarPaginacionUI() {
@@ -186,8 +199,18 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!productos || productos.length === 0) {
             tablaBody.innerHTML = `
                 <tr>
-                    <td colspan="9" class="texto-centro">No se encontraron productos en el inventario.</td>
-                </tr>`;
+                    <td colspan="9">
+                        <div class="estado-vacio">
+                            <i class="fa-solid fa-boxes-stacked"
+                            aria-hidden="true"></i>
+
+                            <h3>No se encontraron productos o servicios</h3>
+
+                            <p>No hay artículos para mostrar con los criterios actuales.</p>
+                        </div>
+                    </td>
+                </tr>
+            `;
             return;
         }
 
@@ -210,7 +233,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 td.textContent = contenido;
                 return td;
             };
-            tr.appendChild(crearCelda(prod.idproducto_servicio, 'texto-derecha'));
+            tr.appendChild(crearCelda(prod.idproducto_servicio, 'texto-centro'));
 
             const celdaNombre = document.createElement('td');
             celdaNombre.classList.add('texto-izquierda');
@@ -219,17 +242,19 @@ document.addEventListener('DOMContentLoaded', () => {
             celdaNombre.appendChild(nombre);
 
             const celdaMedidas = document.createElement('td');
+            celdaMedidas.classList.add('texto-centro');
             celdaMedidas.textContent = prod.medidas || '-';
             tr.appendChild(celdaNombre);
             tr.appendChild(celdaMedidas);
 
             const celdaTipo = document.createElement('td');
+            celdaTipo.classList.add('texto-izquierda');
             celdaTipo.append(document.createTextNode(prod.tipo || '-'), ' ');
             const etiquetaTipo = document.createElement('small');
             etiquetaTipo.textContent = `(${esServicio ? 'Servicio' : 'Producto'})`;
             celdaTipo.appendChild(etiquetaTipo);
             tr.appendChild(celdaTipo);
-            tr.appendChild(crearCelda(prod.marca || '-'));
+            tr.appendChild(crearCelda(prod.marca || '-', 'texto-izquierda'));
             tr.appendChild(crearCelda(precioFormateado, 'texto-derecha'));
             const stock = document.createElement('strong');
             stock.textContent = esServicio ? 'No aplica' : `${prod.cantidad_actual ?? 0} u.`;

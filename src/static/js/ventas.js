@@ -186,7 +186,20 @@ document.addEventListener('DOMContentLoaded', () => {
             console.error("Error al cargar ventas:", error);
             if (contenedorPaginacion) contenedorPaginacion.replaceChildren();
             if (tablaBody) {
-                tablaBody.innerHTML = `<tr><td colspan="7" style="text-align:center;">Error al cargar los datos</td></tr>`;
+                tablaBody.innerHTML = `
+                <tr>
+                    <td colspan="7">
+                        <div class="estado-vacio estado-error">
+                            <i class="fa-solid fa-triangle-exclamation"
+                            aria-hidden="true"></i>
+
+                            <h3>No se pudo cargar las ventas</h3>
+
+                            <p>Intentá nuevamente en unos instantes.</p>
+                        </div>
+                    </td>
+                </tr>
+                `;
             }
             mostrarNotificacion("Error", "No se pudieron obtener las ventas del servidor.", 4000);
         }
@@ -217,13 +230,13 @@ document.addEventListener('DOMContentLoaded', () => {
             const estaActiva = Number(v.activa) === 1;
             if (!estaActiva) tr.classList.add('desactivado');
             tr.innerHTML = `
-                <td class="texto-derecha">#${escaparHTML(v.idventa)}</td>
-                <td class="texto-izquierda">${escaparHTML(v.fecha)}</td>
+                <td class="texto-centro">#${escaparHTML(v.idventa)}</td>
+                <td class="texto-centroo">${escaparHTML(v.fecha)}</td>
                 <td class="texto-izquierda">${escaparHTML(v.cliente)}</td>
                 <td class="texto-derecha">${escaparHTML(v.cantidad_total_productos)} unidades</td>
                 <td class="texto-derecha">$${escaparHTML(Number(v.precio_total).toLocaleString())}</td>
-                <td><span class="badge ${estaActiva ? 'activo' : 'inactivo'}">${estaActiva ? 'Activa' : 'Anulada'}</span></td>
-                <td>
+                <td class="texto-centro"><span class="badge ${estaActiva ? 'activo' : 'inactivo'}">${estaActiva ? 'Activa' : 'Anulada'}</span></td>
+                <td class="texto-centro">
                     <div class="btn-acciones">
                         <button class="btn-accion resumen" data-id="${escaparHTML(v.idventa)}">Ver resumen</button>
                         ${estaActiva ? `<button class="btn-accion eliminar" data-id="${escaparHTML(v.idventa)}">Anular</button>` : ''}

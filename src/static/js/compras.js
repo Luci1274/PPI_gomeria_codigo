@@ -170,7 +170,20 @@ document.addEventListener('DOMContentLoaded', () => {
             console.error("Error al cargar compras:", error);
             if (contenedorPaginacion) contenedorPaginacion.replaceChildren();
             if (tablaBody) {
-                tablaBody.innerHTML = `<tr><td colspan="8" style="text-align:center;">Error al cargar los datos</td></tr>`;
+                tablaBody.innerHTML = `
+                    <tr>
+                        <td colspan="9">
+                            <div class="estado-vacio estado-error">
+                                <i class="fa-solid fa-triangle-exclamation"
+                                aria-hidden="true"></i>
+
+                                <h3>No se pudo cargar las compras</h3>
+
+                                <p>Intentá nuevamente en unos instantes.</p>
+                            </div>
+                        </td>
+                    </tr>
+                    `;
             }
             mostrarNotificacion("Error", "No se pudieron obtener las compras del servidor.", 4000);
         }
@@ -202,14 +215,14 @@ document.addEventListener('DOMContentLoaded', () => {
             const tr = document.createElement('tr');
             const estaActiva = Number(c.estado) === 1;
             tr.innerHTML = `
-                <td class="texto-derecha">#${c.idcompra || c.id_orden}</td>
-                <td class="texto-izquierda">${c.fecha}</td>
+                <td class="texto-centro">#${c.idcompra || c.id_orden}</td>
+                <td class="texto-centro">${c.fecha}</td>
                 <td class="texto-izquierda">${c.proveedor || 'Proveedor General'}</td>
-                <td>${c.tipo || '-'}</td>
+                <td class="texto-centro">${c.tipo || '-'}</td>
                 <td class="texto-derecha">${c.total_productos || 0} unidades</td>
-                <td><span class="badge ${estaActiva ? 'activo' : 'inactivo'}">${estaActiva ? 'Activa' : 'Anulada'}</span></td>
-                <td>${Number(c.completo) === 1 ? 'Completa' : 'Incompleta'}</td>
-                <td>
+                <td class="texto-centro"><span class="badge ${estaActiva ? 'activo' : 'inactivo'}">${estaActiva ? 'Activa' : 'Anulada'}</span></td>
+                <td class="texto-centro">${Number(c.completo) === 1 ? 'Completa' : 'Incompleta'}</td>
+                <td class="texto-centro">
                     <div class="btn-acciones">
                         <button class="btn-accion resumen" data-id="${c.idcompra || c.id_orden}">Ver resumen</button>
                         ${Number(c.completo) === 1 || !estaActiva ? '' : `<button class="btn-accion completar" data-id="${c.idcompra || c.id_orden}">Completar</button>`}

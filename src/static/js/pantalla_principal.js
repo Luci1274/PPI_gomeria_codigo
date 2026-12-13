@@ -126,16 +126,25 @@ function actualizarTablaStock(productos) {
     tbody.innerHTML = "";
 
     if (!productos || productos.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="3" style="text-align:center;">No hay productos con stock bajo.</td></tr>`;
-        return;
-    }
+        tbody.innerHTML = `<tr>
+            <td colspan="${puedeGestionarCompras ? 3: 2}">
+                <div class="estado-vacio">
+                    <i class="fa-solid fa-circle-check aria-hidden="true"></i>
+                    <h3>No hay alertas de stock</h3>
+                    <p>Todos los productos cuentan con stock suficiente.</p>    
+                </div>
+            </td>
+        </tr>
+    `;
+    return;
+}
 
     productos.forEach(prod => {
         const fila = document.createElement("tr");
         fila.innerHTML = `
-            <td>${prod.nombre}</td>
-            <td>${prod.cantidad_actual}</td>
-            ${puedeGestionarCompras ? '<td><a href="/compras/realizar" class="btn-reponer">Reponer</a></td>' : ""}
+            <td class="texto-izquierda">${prod.nombre}</td>
+            <td class="texto-derecha">${prod.cantidad_actual}</td>
+            ${puedeGestionarCompras ? '<td class="texto-centro"><a href="/compras/realizar" class="btn-reponer">Reponer</a></td>' : ""}
         `;
         tbody.appendChild(fila);
     });
