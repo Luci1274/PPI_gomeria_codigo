@@ -230,8 +230,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 <td class="texto-centro">
                     <div class="btn-acciones">
                         ${esActivo
-                            ? `<button class="btn-accion editar btn-editar" data-id="${idCliente}" title="Editar">Modificar</button>
-                               <button class="btn-accion eliminar btn-eliminar" data-id="${idCliente}" title="Eliminar">Eliminar</button>`
+                            ? `<button class="btn-accion btn-editar" data-id="${idCliente}" title="Editar">Modificar</button>
+                               <button class="btn-accion btn-eliminar" data-id="${idCliente}" title="Eliminar">Eliminar</button>`
                             : `<button class="btn-accion btn-activar" data-id="${idCliente}" title="Reactivar">Reactivar</button>`}
                     </div>
                 </td>

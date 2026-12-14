@@ -8,23 +8,7 @@
 }
 
 .cuadricula-metricas .tarjeta-metrica {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
     gap: 12px;
-}
-
-.icono-metrica {
-    width: 60px;
-    height: 60px;
-    border-radius: 10px;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    font-size: 26px;
-    flex-shrink: 0;
 }
 
 .icono-ventas {
@@ -325,22 +309,6 @@
     justify-content: center;
     gap: 10px;
     margin-top: 15px;
-}
-
-.campo-busqueda {
-    position: relative;
-    width: 100%;
-}
-
-.campo-busqueda i {
-    position: absolute;
-    left: 16px;
-    top: 50%;
-    transform: translateY(-50%);
-
-    font-size: 16px;
-    color: var(--texto-atenuado);
-    pointer-events: none;
 }
 
 .barra-filtrado .campo-busqueda input {

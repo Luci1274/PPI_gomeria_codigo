@@ -226,7 +226,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="btn-acciones">
                         <button class="btn-accion resumen" data-id="${c.idcompra || c.id_orden}">Ver resumen</button>
                         ${Number(c.completo) === 1 || !estaActiva ? '' : `<button class="btn-accion completar" data-id="${c.idcompra || c.id_orden}">Completar</button>`}
-                        ${!estaActiva ? '' : `<button class="btn-accion eliminar" data-id="${c.idcompra || c.id_orden}">Anular</button>`}
+                        ${!estaActiva ? '' : `<button class="btn-accion btn-eliminar" data-id="${c.idcompra || c.id_orden}">Anular</button>`}
                     </div>
                 </td>
             `;
@@ -306,7 +306,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 3. Delegación de eventos para los botones de las filas
     tablaBody?.addEventListener('click', (e) => {
         const btnResumen = e.target.closest('.resumen');
-        const btnEliminar = e.target.closest('.eliminar');
+        const btnEliminar = e.target.closest('.btn-eliminar');
         const btnCompletar = e.target.closest('.completar');
 
         if (btnResumen) {
