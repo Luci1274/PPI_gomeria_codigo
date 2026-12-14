@@ -5,7 +5,6 @@ from email.mime.text import MIMEText
 from twilio.rest import Client
 from config import Config
 
-Config = Config()
 GMAIL_USER = Config.obtener_credenciales_gmail()["user"]
 GMAIL_PASS = Config.obtener_credenciales_gmail()["pass"]
 

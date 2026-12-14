@@ -2,6 +2,7 @@
     --color-primario: #0b2240;
     --primario-claro: #16355d;
     --fondo-principal: #f4f6f9;
+    --fondo-tarjeta: #ffffff;
     --texto-principal: #2c3e50;
     --texto-atenuado: #7f8c8d;
     --color-borde: #e2e8f0;
@@ -70,9 +71,10 @@ body {
 .barras-pos {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
     gap: 12px;
     margin-bottom: 22px;
-}box
+}
 
 .contenedor-busqueda {
     position: relative;

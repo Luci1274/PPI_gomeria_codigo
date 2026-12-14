@@ -66,7 +66,6 @@ class Config:
     
     @staticmethod
     def obtener_credenciales_twilio():
-        from twilio.rest import Client
         return {
             "sid": os.environ.get("TWILIO_SID"),
             "token": os.environ.get("TWILIO_TOKEN"),

@@ -21,11 +21,6 @@
     color: #c2410c;
 }
 
-.icono-productos {
-    background-color: #dbeafe;
-    color: #1d4ed8;
-}
-
 .barra-filtrado {
     display: grid;
     grid-template-columns: minmax(220px, 1.4fr) repeat(3, minmax(150px, 1fr));
