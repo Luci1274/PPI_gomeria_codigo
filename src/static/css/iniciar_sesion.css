@@ -7,14 +7,14 @@
 :root {
     --color_fondo: #0d47a1;
     --color_fondo_alternativo: #ffffff;
-    --color_tarjeta: #f4f6f9;
-    --color_input_bg: #ffffff;
-    --color_input_borde: #ced4da;
-    --color_boton: #0d1b5e;
-    --color_hover: #1b2d85;
-    --color_texto: #212529;
-    --color_texto_mutado: #6c757d;
-    --color_texto_error: #dc3545;
+    --color-tarjeta: #f4f6f9;
+    --color-input-bg: #ffffff;
+    --color-input-borde: #ced4da;
+    --color-boton: #0d1b5e;
+    --color-hover: #1b2d85;
+    --color-texto: #212529;
+    --color-texto-mutado: #6c757d;
+    --color-texto-error: #dc3545;
 }
 
 body {
@@ -24,7 +24,6 @@ body {
     display: flex;
     justify-content: center; 
     align-items: center;     
-    margin: 0;
     padding: 24px; 
 }
 
@@ -50,7 +49,7 @@ body {
 
 #caja_iniciar_sesion {
     flex: 1;
-    background: var(--color_tarjeta);
+    background: var(--color-tarjeta);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -69,9 +68,8 @@ body {
 #caja_titulo h1 {
     text-align: center;
     font-size: 40px;
-    color: var(--color_texto);
-    font-weight: 700;
-    margin: 0;
+    color: var(--color-texto);
+    font-weight: bold;
 }
 
 .marco-contenedor {
@@ -90,7 +88,6 @@ body {
     text-align: center;
     font-size: 30px;
     font-weight: bold;
-    margin: 0;
 }
 
 /* Opciones de pestañas */
@@ -98,33 +95,33 @@ body {
     display: flex;
     justify-content: space-around;
     margin-bottom: 25px;
-    border-bottom: 2px solid var(--color_input_borde);
+    border-bottom: 2px solid var(--color-input-borde);
     padding-bottom: 6px;
 }
 
 #caja_opciones a {
     text-decoration: none;
     font-size: 20px;
-    color: var(--color_texto_mutado);
+    color: var(--color-texto-mutado);
     font-weight: 600;
     transition: color 0.3s;
     padding-bottom: 6px;
 }
 
 #caja_opciones a:hover, #caja_opciones a.pestana-activa {
-    color: var(--color_boton);
+    color: var(--color-boton);
 }
 
 #caja_opciones a.pestana-activa {
-    border-bottom: 3px solid var(--color_boton);
+    border-bottom: 3px solid var(--color-boton);
 }
 
 /* Campos de entrada de datos */
 .ingresar_datos {
     display: flex;
     align-items: center;
-    background-color: var(--color_input_bg);
-    border: 1px solid var(--color_input_borde);
+    background-color: var(--color-input-bg);
+    border: 1px solid var(--color-input-borde);
     padding: 11px 14px; 
     border-radius: 6px;
     margin-bottom: 14px;
@@ -149,12 +146,13 @@ body {
     background: transparent;
     width: 100%;
     font-size: 14px;
-    color: var(--color_texto);
+    color: var(--color-texto);
+    min-width: 0;
 }
 
 /* Mensaje de Error */
 .error {
-    color: var(--color_texto_error);
+    color: var(--color-texto-error);
     background-color: #f8d7da;
     border: 1px solid #f5c6cb;
     padding: 10px 12px;
@@ -183,18 +181,18 @@ body {
 
 .recordar label {
     font-size: 16px;
-    color: var(--color_texto_mutado);
+    color: var(--color-texto-mutado);
     cursor: pointer;
 }
 
 /* Botón compacto */
-button {
+.btn-formulario {
     width: 100%;
     padding: 12px;
     margin-bottom: 20px;
     border: none;
     border-radius: 6px;
-    background-color: var(--color_boton);
+    background-color: var(--color-boton);
     color: #ffffff;
     font-size: 14px;
     font-weight: 600;
@@ -202,11 +200,11 @@ button {
     transition: background-color 0.2s, transform 0.1s;
 }
 
-button:hover {
-    background-color: var(--color_hover);
+.btn-formulario:hover {
+    background-color: var(--color-hover);
 }
 
-button:active {
+.btn-formulario:active {
     transform: scale(0.98);
 }
 
@@ -228,21 +226,27 @@ button:active {
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+.boton-ojo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 35px;
+    height: 35px;
+    border: none;
+    background-color: transparent;
+    color: var(--color-texto-atenuado);
     cursor: pointer;
 }
 
-.icono-ojo .boton-ojo {
-    height: 35px;
-    width: 40px;
-    margin: 0 0;
-    display: flex;
-    align-items: center;
-    justify-content: left;
+.boton-ojo:hover {
+    color: var(--color-boton);
 }
 
-.icono-ojo .boton-ojo .eye {
-    height: 10px;
-    width: 10px;
+.boton-ojo .eye {
+    font-size: 16px;
 }
 
 .cartel-emergente {
@@ -333,8 +337,7 @@ button:active {
 /* Modal de Recuperación */
 .modal_fondo {
     position: fixed;
-    top: 0;
-    left: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
     background: rgba(0, 0, 0, 0.65);
@@ -343,10 +346,11 @@ button:active {
     justify-content: center;
     align-items: center;
     padding: 15px;
+    overflow-y: auto;
 }
 
 .modal_contenido {
-    background: var(--color_tarjeta);
+    background: var(--color-tarjeta);
     padding: 30px 25px;
     border-radius: 12px;
     max-width: 420px;
@@ -357,14 +361,14 @@ button:active {
 }
 
 .modal_contenido h2 {
-    color: var(--color_texto);
+    color: var(--color-texto);
     font-size: 22px;
     margin-bottom: 8px;
 }
 
 .modal_subtitulo {
     font-size: 13px;
-    color: var(--color_texto_mutado);
+    color: var(--color-texto-mutado);
     margin-bottom: 20px;
 }
 
@@ -375,7 +379,7 @@ button:active {
     background: none;
     border: none;
     font-size: 24px;
-    color: var(--color_texto_mutado);
+    color: var(--color-texto-mutado);
     cursor: pointer;
     width: auto;
     padding: 0;
@@ -383,7 +387,7 @@ button:active {
 }
 
 .btn_cerrar:hover {
-    color: var(--color_texto_error);
+    color: var(--color-texto-error);
     background: none;
 }
 
@@ -391,7 +395,7 @@ button:active {
 @media (max-width: 480px) {
     body {
         padding: 0;       
-        background-color: var(--color_tarjeta); 
+        background-color: var(--color-tarjeta); 
     }
     .contenedor_iniciar_sesion {
         width: 100%;

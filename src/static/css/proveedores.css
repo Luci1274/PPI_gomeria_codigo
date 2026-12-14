@@ -1,13 +1,10 @@
-.cuadricula-metricas.metricas-proveedores {
-    grid-template-columns: minmax(0, 340px);
-}
-
 .icono-proveedores {
     background-color: #ffedd5;
     color: #c2410c;
 }
 
-.nombre-proveedor {
+.nombre-proveedor,
+.direccion-proveedor {
     display: block;
     font-size: 14px;
     font-weight: 600;
@@ -22,9 +19,3 @@
     color: #7f8c8d;
 }
 
-.direccion-proveedor {
-    display: block;
-    font-weight: 500;
-    font-size: 14px;
-    color: #2c3e50;
-}

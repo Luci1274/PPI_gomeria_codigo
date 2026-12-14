@@ -1,8 +1,5 @@
-.cuadricula-metricas.metricas-empleados {
-    grid-template-columns: minmax(0, 340px);
-}
-
-.icono-empleados {
+.icono-empleados,
+.rol-badge.administrador {
     background-color: #e0e7ff;
     color: #4338ca;
 }
@@ -19,11 +16,6 @@
     font-size: 12px;
     font-weight: 600;
     white-space: nowrap;
-}
-
-.rol-badge.administrador {
-    background-color: #e0e7ff;
-    color: #4338ca;
 }
 
 .rol-badge.empleado {

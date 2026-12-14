@@ -45,7 +45,6 @@
 }
 
 .barra-filtrado .contenedor-busqueda input {
-    box-sizing: border-box;
     min-height: 44px;
     padding: 12px 16px;
     border-color: var(--color-borde);
@@ -63,7 +62,6 @@
 }
 
 .accion-filtro .filtro-seleccion {
-    box-sizing: border-box;
     width: 100%;
     min-width: 0;
     min-height: 44px;
@@ -126,14 +124,8 @@
 
 .modal-ordenes .modal-cabecera {
     position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
     margin: 0 -24px;
-    padding: 18px 24px;
     border-radius: 12px 12px 0 0;
-    background-color: #0d1b5e;
-    color: #ffffff;
 }
 
 .modal-ordenes .modal-cabecera h2 {
@@ -152,13 +144,6 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    color: #ffffff;
-}
-
-.modal-ordenes .modal-cabecera .btn-cerrar:hover {
-    border-radius: 50%;
-    background-color: #dc2626;
-    color: #ffffff;
 }
 
 .modal-ordenes .contenedor-tarjetas {
@@ -197,7 +182,6 @@
 .modal-ordenes .modal-table {
     width: 100%;
     min-width: 520px;
-    margin-top: 0;
     border-collapse: collapse;
     text-align: center;
     font-size: 14px;

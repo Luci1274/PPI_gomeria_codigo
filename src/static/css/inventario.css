@@ -1,8 +1,0 @@
-.metricas-inventario {
-    grid-template-columns: minmax(0, 340px);
-}
-
-.icono-productos {
-    background-color: #dbeafe;
-    color: #1d4ed8;
-}
