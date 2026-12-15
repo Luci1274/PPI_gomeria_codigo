@@ -23,7 +23,7 @@ db_pool = PooledDB(
 )
 
 class Config:
-    SECRET_KEY = os.getenv("CLAVE_SECRETA", "clave_por_defecto_dev")
+    SECRET_KEY = os.environ["CLAVE_SECRETA"]
 
     _rutas_env = os.getenv("RUTAS_PUBLICAS")
     if _rutas_env:
